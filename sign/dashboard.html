@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>LearnPath Dashboard</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="style1.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background: radial-gradient(circle at top, #0b2a5b, #020c1b);
+      color: #fff;
+    }
+
+    /* ---------- Navbar ---------- */
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 18px 40px;
+    
+    }
+
+    .logout {
+      font-size: 26px;
+      font-weight: bold;
+      color: #ffd700;
+    }
+
+    .nav {
+      background: #ff4d4d;
+      border: none;
+      padding: 10px 18px;
+      border-radius: 8px;
+      color: white;
+      cursor: pointer;
+    }
+
+    /* ---------- Header ---------- */
+    .header {
+      text-align: center;
+      margin: 30px 0 50px;
+    }
+
+    .header h1 {
+      font-size: 36px;
+      color: #ffee00;
+      margin-bottom: 10px;
+    }
+
+    .header p {
+      opacity: 0.9;
+    }
+
+    /* ---------- Cards Container ---------- */
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 40px;
+      padding: 0 60px 60px;
+      perspective: 1200px;
+    }
+
+    /* ---------- 3D Card ---------- */
+    .card {
+      background: rgba(255, 255, 255, 0.15);
+      backdrop-filter: blur(15px);
+      border-radius: 20px;
+      padding: 30px;
+      text-align: center;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+      transition: transform 0.4s ease, box-shadow 0.4s ease;
+      transform-style: preserve-3d;
+    }
+
+    .card:hover {
+      transform: rotateY(12deg) rotateX(8deg) translateY(-12px);
+      box-shadow: 0 40px 80px rgba(0,0,0,0.6);
+    }
+
+    .icon {
+      width: 60px;
+      height: 60px;
+      margin: auto;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      font-weight: bold;
+      margin-bottom: 15px;
+      transform: translateZ(40px);
+    }
+
+    .c { background: #3b82f6; }
+    .cpp { background: #facc15; color:#000; }
+    .python { background: #a855f7; }
+    .java { background: #65a30d; }
+    .html { background: #ef4444; }
+    .css { background: #22c55e; }
+    .js { background: #9333ea; }
+    .react { background: #a3e635; color:#000; }
+
+    .card h3 {
+      margin-top: 10px;
+      font-size: 22px;
+      transform: translateZ(30px);
+    }
+
+    .card p {
+      margin: 8px 0;
+      font-size: 14px;
+      opacity: 0.9;
+      transform: translateZ(20px);
+    }
+
+    .card button {
+      margin-top: 18px;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 8px;
+      background: #4f46e5;
+      color: white;
+      cursor: pointer;
+      font-size: 14px;
+      transform: translateZ(40px);
+      transition: 0.3s;
+    }
+
+    .card button:hover {
+      background: #6366f1;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <div class="navbar">
+   <div class="logo" style="color: yellow;">🎓 LearnPath</div>
+    <button class="nav" onclick="goIndex()">logout</button>
+  </div>
+
+  <!-- Header -->
+  <div class="header">
+    <h1>Welcome, Ready to start learning?</h1>
+    <p>Select a course to begin your journey</p>
+  </div>
+
+    <!-- Stats Section -->
+  <section class="stats">
+    
+    <!-- Streak Card -->
+    <div class="card streak">
+      <div class="icon">🔥</div>
+      <h2>0 Days</h2>
+      <p>Current Streak</p>
+    </div>
+
+    <!-- Progress Card -->
+    <div class="card progress">
+      <canvas id="progressChart"></canvas>
+      <p>Overall Progress</p>
+    </div>
+
+    <!-- Motivation Card -->
+    <div class="card motivate">
+      <div class="icon">📘</div>
+      <h3>Keep it up!</h3>
+      <p>Complete one topic today to maintain your streak</p>
+      <span class="count">0 / 0</span>
+      <small>Topics completed</small>
+    </div>
+
+  </section>
+
+  <!-- Cards -->
+  <div class="cards">
+
+    <div class="card">
+      <div class="icon" style="background-color: #2563eb;"><i class="fa-solid fa-c fa-bounce"></i></div>
+      <h3>C</h3>
+      <p>Beginner to Intermediate</p>
+      <p>6–10 weeks</p>
+      <button>Select Course</button>
+    </div>
+
+    <div class="card">
+      <div class="icon" style="background-color: #facc15;"><i class="fa-solid fa-plus fa-spin"></i></div>
+      <h3>C++</h3>
+      <p>Intermediate</p>
+      <p>8–12 weeks</p>
+      <button>Select Course</button>
+    </div>
+
+    <div class="card">
+       <div class="icon" style="background-color: #9f1e7a;"><i class="fa-solid fa-staff-snake fa-shake" style="color: #24bb4a;"></i></div>
+      <h3>Python</h3>
+      <p>Beginner to Intermediate</p>
+      <p>6–8 weeks</p>
+      <button onclick="goPython()">Select Course</button>
+
+    </div>
+
+    <div class="card">
+      <div class="icon" style="background-color: #607937;"><i class="fa-brands fa-java fa-beat"></i></div>
+      <h3>Java</h3>
+      <p>Beginner to Intermediate</p>
+      <p>8–10 weeks</p>
+      <button>Select Course</button>
+    </div>
+
+    <div class="card">
+      <div class="icon" style="background-color: #eb6161;"><i class="fa-solid fa-globe fa-spin"></i></div>
+      <h3>HTML</h3>
+      <p>Beginner</p>
+      <p>2–4 weeks</p>
+      <button>Select Course</button>
+    </div>
+
+    <div class="card">
+      <div class="icon" style="background-color: #61e66c;"><i class="fa-solid fa-globe fa-spin"></i></div>
+      <h3>CSS</h3>
+      <p>Beginner</p>
+      <p>3–5 weeks</p>
+      <button>Select Course</button>
+    </div>
+
+    <div class="card">
+       <div class="icon" style="background-color: #9a36d4;"><i class="fa-brands fa-js fa-beat" style="color: #74C0FC;"></i></div>
+      <h3>JavaScript</h3>
+      <p>Beginner to Intermediate</p>
+      <p>6–8 weeks</p>
+      <button>Select Course</button>
+    </div>
+
+    <div class="card">
+      <div class="icon" style="background-color: #c9e9a4;"><i class="fa-solid fa-atom fa-spin" style="color: #74C0FC;"></i></div>
+      <h3>React</h3>
+      <p>Intermediate</p>
+      <p>6–8 weeks</p>
+      <button>Select Course</button>
+    </div>
+
+    <div class="card">
+      <div class="icon" style="background-color: #0a2358;"><i class="fa-solid fa-microchip fa-shake"></i></div>
+      <h3>Data Science</h3>
+      <p>Intermediate</p>
+      <p>6–8 weeks</p>
+      <button>Select Course</button>
+    </div>
+
+     <div class="card">
+      <div class="icon" style="background-color: #d4d7dc;"><i class="fa-brands fa-skyatlas fa-bounce" style="color: #4185b8;"></i></div>
+      <h3>Cloud Computing</h3>
+      <p>Intermediate</p>
+      <p>10–12 weeks</p>
+      <button>Select Course</button>
+    </div>
+
+     <div class="card">
+      <div class="icon" style="background-color: #3fc1ec;"><i class="fa-brands fa-github fa-spin"></i></div>
+      <h3>Version Control</h3>
+      <p>Intermediate</p>
+      <p>5–8 weeks</p>
+      <button>Select Course</button>
+    </div>
+
+     <div class="card">
+      <div class="icon react"></div>
+      <h3>Linux</h3>
+      <p>Intermediate</p>
+      <p>6–8 weeks</p>
+      <button>Select Course</button>
+    </div>
+    
+   <div class="card">
+      <div class="icon" style="background-color: #e67a48;"><i class="fa-solid fa-database fa-bounce"></i></div>
+      <h3>My SQL</h3>
+      <p>Intermediate</p>
+      <p>6–8 weeks</p>
+      <button>Select Course</button>
+    </div>
+
+     <div class="card">
+      <div class="icon" style="background-color: #d1eb25;"><i class="fa-solid fa-leaf fa-bounce" style="color: #4ad737;"></i></div>
+      <h3>MongoDb</h3>
+      <p>Intermediate</p>
+      <p>6–8 weeks</p>
+      <button>Select Course</button>
+    </div>
+
+     <div class="card">
+      <div class="icon" style="background-color: #ec5c5c;"><i class="fa-solid fa-wrench fa-shake"></i></div>
+      <h3>Linux</h3>
+      <p>Beginner to Intermediate</p>
+      <p>6–10 weeks</p>
+      <button>Select Course</button>
+    </div>
+
+     <div class="card">
+      <div class="icon" style="background-color: #67f775;"><i class="fa-solid fa-folder-tree fa-fade"></i></div>
+      <h3>Data Structure</h3>
+      <p>Beginner to Intermediate</p>
+      <p>6–8 weeks</p>
+      <button>Select Course</button>
+    </div>
+
+     <div class="card">
+      <div class="icon" style="background-color: #daa7cb;"><i class="fa-solid fa-infinity fa-shake"></i></div>
+      <h3>Devops</h3>
+      <p>Beginner to Intermediate</p>
+      <p>16–20 weeks</p>
+      <button>Select Course</button>
+    </div>
+
+    <div class="card">
+      <div class="icon" style="background-color: #2563eb;"><i class="fa-solid fa-lock fa-beat"></i></div>
+      <h3>Cyber Security</h3>
+      <p>Beginner to Intermediate</p>
+      <p>8–12 weeks</p>
+      <button>Select Course</button>
+    </div>
+
+    <div class="card">
+      <div class="icon" style="background-color: #d69cbf;"><i class="fa-solid fa-file fa-beat"></i></div>
+      <h3>Excel</h3>
+      <p>Beginner to Intermediate</p>
+      <p>3–5 weeks</p>
+      <button>Select Course</button>
+    </div>
+
+    <div class="card">
+       <div class="icon" style="background-color: #a90e0e;"><i class="fa-brands fa-php fa-flip"></i></div>
+      <h3>PHP</h3>
+      <p>Beginner to Intermediate</p>
+      <p>6–8 weeks</p>
+      <button>Select Course</button>
+    </div>
+
+
+
+  <script src="script1.js"></script>
+  <script>
+
+    function goPython() {
+      window.location.href="maps.html";
+    }
+    
+    function goIndex() {
+      window.location.href="index.html"
+    }
+  </script>
+
+</body>
+</html>

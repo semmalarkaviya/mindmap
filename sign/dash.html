@@ -1,0 +1,166 @@
+<!DOCTYPE html><html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Learning Path UI</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }body {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle at top, #8caed7);
+  color: #fff;
+}
+
+
+.container {
+  width: 90%;
+  max-width: 1100px;
+  text-align: center;
+}
+
+/* Progress Bar */
+.progress-wrapper {
+  position: relative;
+  margin-bottom: 60px;
+}
+
+.progress-line {
+  height: 6px;
+  background: #2f2a3f;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  width: 35%;
+  height: 100%;
+  background: linear-gradient(90deg, #ff4fd8, #b14cff);
+  border-radius: 10px;
+}
+
+.steps {
+  position: absolute;
+  top: -18px;
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+}
+
+.step {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  font-weight: 600;
+  background: #2f2a3f;
+  color: #aaa;
+}
+
+.step.active {
+  background: linear-gradient(135deg, #ff4fd8, #b14cff);
+  color: #fff;
+  box-shadow: 0 0 15px rgba(255, 79, 216, 0.6);
+}
+
+/* Heading */
+h1 {
+  font-weight: 600;
+  margin-bottom: 10px;
+  color: #f1b6ff;
+}
+
+p {
+  font-size: 14px;
+  color: #c7b8dd;
+  margin-bottom: 40px;
+}
+
+/* Cards */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 25px;
+}
+
+.card {
+  background: rgba(47, 42, 63, 0.9);
+  border-radius: 18px;
+  padding: 30px 20px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,0.05),
+              0 15px 30px rgba(0,0,0,0.3);
+}
+
+.card:hover {
+  transform: translateY(-6px);
+  background: linear-gradient(145deg, #3b2f55, #2a203f);
+  box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+}
+
+.card.active {
+  outline: 2px solid #ff4fd8;
+  box-shadow: 0 0 25px rgba(255, 79, 216, 0.5);
+}
+
+.card span {
+  font-size: 15px;
+  font-weight: 500;
+}
+
+@media (max-width: 600px) {
+  h1 {
+    font-size: 22px;
+  }
+}
+
+  </style>
+</head>
+<body>
+  <div class="container"><div class="progress-wrapper">
+  <div class="steps">
+    <div class="step active">1</div>
+    <div class="step">2</div>
+    <div class="step">3</div>
+  </div>
+  <div class="progress-line">
+    <div class="progress-fill"></div>
+  </div>
+</div>
+
+<h1 style="color: rgb(56,55,78);"> What would you like to learn?</h1>
+<p style="color: rgb(56,55,78);"> Choose your area of interest</p>
+
+<div class="grid">
+  <div class="card"><span>Web Development</span></div>
+  <div class="card"><span>Python Programming</span></div>
+  <div class="card"><span>Data Science</span></div>
+  <div class="card"><span>Machine Learning</span></div>
+  <div class="card"><span>Mobile Development</span></div>
+  <div class="card"><span>DevOps</span></div>
+  <div class="card"><span>Cybersecurity</span></div>
+  <div class="card"><span>Cloud Computing</span></div>
+</div>
+
+  </div> 
+   <script>
+  document.querySelectorAll(".card").forEach(card => {
+    card.addEventListener("click", () => {
+      window.location.href = "dash2.html";
+    });
+  });
+</script>
+
+</body>
+</html>

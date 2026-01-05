@@ -1,0 +1,98 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Segoe UI", sans-serif;
+}
+
+body {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #1b153a, #5a1f8a);
+  color: white;
+}
+
+/* Navbar */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  padding: 25px 40px;
+}
+
+.logo {
+  font-size: 26px;
+  font-weight: bold;
+  color: #d08cff;
+}
+
+.logo span {
+  color: #ffffff;
+}
+
+.user {
+  text-align: right;
+  font-size: 14px;
+  opacity: 0.9;
+}
+
+/* Stats */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+  padding: 40px;
+}
+
+.card {
+  border-radius: 18px;
+  padding: 30px;
+  backdrop-filter: blur(15px);
+}
+
+/* Individual cards */
+.streak {
+  background: linear-gradient(135deg, #ff7a18, #8b1d3d);
+}
+
+.progress {
+  background: linear-gradient(135deg, #6a1fb8, #40135f);
+  text-align: center;
+}
+
+.motivate {
+  background: linear-gradient(135deg, #1d2b64, #1f3c88);
+}
+
+/* Card text */
+.card h2 {
+  font-size: 36px;
+  margin-top: 15px;
+}
+
+.card p {
+  opacity: 0.8;
+  margin-top: 8px;
+}
+
+.icon {
+  font-size: 28px;
+}
+
+.motivate h3 {
+  margin-top: 15px;
+}
+
+.count {
+  font-size: 26px;
+  color: #61a5e9;
+  display: block;
+  margin-top: 20px;
+}
+
+/* Courses */
+.courses {
+  padding: 40px;
+}
+
+.courses h1 {
+  font-size: 32px;
+}

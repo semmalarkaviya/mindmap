@@ -1,0 +1,996 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Python Course</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: #0a0a0f;
+      color: #e5e5e5;
+      min-height: 100vh;
+      padding: 20px;
+    }
+
+    .container {
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    /* Header */
+    .header {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .back-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: rgba(139, 92, 246, 0.1);
+      border: 1px solid rgba(139, 92, 246, 0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.2s;
+      position: relative;
+      left: -200px;
+    }
+
+    .back-btn:hover {
+      background: rgba(139, 92, 246, 0.2);
+    }
+
+    .back-btn svg {
+      width: 20px;
+      height: 20px;
+      color: #a78bfa;
+    }
+
+    /* Course Card */
+    .course-card {
+      background: linear-gradient(135deg, rgba(139, 92, 246, 0.15) 0%, rgba(139, 92, 246, 0.05) 100%);
+      border: 1px solid rgba(139, 92, 246, 0.2);
+      border-radius: 16px;
+      width: 950px;
+      height: 150px;
+      padding: 20px;
+      margin-bottom: 32px;
+
+      /* Move slightly to left */
+      position: relative;
+      left: -70px;
+      /* moves 20px to left */
+    }
+
+
+    .course-card-content {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .course-icon {
+      width: 48px;
+      height: 48px;
+      background: rgba(139, 92, 246, 0.2);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .course-icon svg {
+      width: 24px;
+      height: 24px;
+      color: #a78bfa;
+    }
+
+    .course-info h1 {
+      font-size: 18px;
+      font-weight: 600;
+      color: #f5f5f5;
+      margin-bottom: 4px;
+    }
+
+    .course-progress-text {
+      font-size: 14px;
+      color: #a1a1aa;
+    }
+
+    .progress-bar {
+      height: 7px;
+      background: rgba(139, 92, 246, 0.2);
+      border-radius: 3px;
+      margin-top: 16px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #8b5cf6, #a78bfa);
+      border-radius: 3px;
+      width: 0%;
+      transition: width 0.5s ease;
+    }
+
+    /* Timeline */
+    .timeline {
+      padding-left: 8px;
+    }
+
+    .step-item {
+      display: flex;
+      position: relative;
+      cursor: pointer;
+    }
+
+    .step-item:last-child .timeline-line {
+      display: none;
+    }
+
+    /* Timeline dot and line */
+    .timeline-marker {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-right: 24px;
+      position: relative;
+    }
+
+    .timeline-dot {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: #1a1a2e;
+      border: 2px solid #2a2a3e;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 2;
+      transition: all 0.3s ease;
+    }
+
+    .timeline-dot-inner {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #3a3a4e;
+      transition: all 0.3s ease;
+    }
+
+    .timeline-line {
+      width: 2px;
+      flex: 1;
+      background: #2a2a3e;
+      margin-top: 8px;
+    }
+
+    /* Active state */
+    .step-item.active .timeline-dot {
+      border-color: #8b5cf6;
+      background: rgba(139, 92, 246, 0.2);
+    }
+
+    .step-item.active .timeline-dot-inner {
+      background: #8b5cf6;
+    }
+
+    .step-item.active .step-card {
+      border-color: rgba(139, 92, 246, 0.4);
+      background: rgba(139, 92, 246, 0.08);
+    }
+
+    .step-item.active .step-badge {
+      background: rgba(139, 92, 246, 0.3);
+      color: #c4b5fd;
+    }
+
+    /* Completed state */
+    .step-item.completed .timeline-dot {
+      border-color: #22c55e;
+      background: rgba(34, 197, 94, 0.2);
+    }
+
+    .step-item.completed .timeline-dot-inner {
+      background: #22c55e;
+    }
+
+    .step-item.completed .timeline-line {
+      background: #22c55e;
+    }
+
+    /* Step Card */
+    .step-card {
+      flex: 0 0 auto;
+      /* prevents flex from shrinking or growing */
+      width: 700px;
+      /* increased width */
+      height: 150px;
+      /* increased height */
+      background: rgba(26, 26, 46, 0.6);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 16px;
+      /* slightly bigger radius */
+      padding: 24px;
+      /* more padding */
+      margin-bottom: 20px;
+      transition: all 0.3s ease;
+    }
+
+
+    .step-card:hover {
+      border-color: rgba(139, 92, 246, 0.3);
+      background: rgba(139, 92, 246, 0.05);
+    }
+
+    .step-header {
+      display: flex;
+      justify-content: between;
+      align-items: flex-start;
+    }
+
+    .step-content {
+      flex: 1;
+    }
+
+    .step-badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: #a1a1aa;
+      background: rgba(255, 255, 255, 0.06);
+      padding: 4px 10px;
+      border-radius: 6px;
+      margin-bottom: 12px;
+      transition: all 0.3s ease;
+    }
+
+    .step-title {
+      font-size: 16px;
+      font-weight: 600;
+      color: #f5f5f5;
+      margin-bottom: 8px;
+    }
+
+    .step-description {
+      font-size: 14px;
+      color: #a1a1aa;
+      margin-bottom: 12px;
+      line-height: 1.5;
+    }
+
+    .step-duration {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      color: #71717a;
+    }
+
+    .step-duration svg {
+      width: 14px;
+      height: 14px;
+    }
+
+    /* Completion Message */
+    .completion-message {
+      display: none;
+      text-align: center;
+      padding: 40px 20px;
+      background: linear-gradient(135deg, rgba(34, 197, 94, 0.15) 0%, rgba(34, 197, 94, 0.05) 100%);
+      border: 1px solid rgba(34, 197, 94, 0.3);
+      border-radius: 16px;
+      margin-top: 24px;
+      animation: fadeIn 0.5s ease;
+      position: relative;
+      left: 90px;
+    }
+
+    .completion-message.show {
+      display: block;
+    }
+
+    .completion-message h2 {
+      font-size: 24px;
+      color: #22c55e;
+      margin-bottom: 8px;
+    }
+
+    .completion-message p {
+      color: #a1a1aa;
+    }
+
+    .completion-icon {
+      width: 64px;
+      height: 64px;
+      background: rgba(34, 197, 94, 0.2);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 16px;
+    }
+
+    .completion-icon svg {
+      width: 32px;
+      height: 32px;
+      color: #22c55e;
+    }
+
+    /* Chat Button */
+    .chat-btn {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      width: 56px;
+      height: 56px;
+      background: rgba(26, 26, 46, 0.6);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 50%;
+      border: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 4px 20px rgba(139, 92, 246, 0.4);
+      transition: all 0.3s ease;
+    }
+
+    .chat-btn:hover {
+      transform: scale(1.1);
+      box-shadow: 0 6px 30px rgba(139, 92, 246, 0.5);
+    }
+
+    .chat-btn svg {
+      width: 24px;
+      height: 24px;
+      color: white;
+    }
+
+    /* Animations */
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .step-item {
+      opacity: 0;
+      animation: fadeIn 0.5s ease forwards;
+    }
+
+    .step-item:nth-child(1) {
+      animation-delay: 0.1s;
+    }
+
+    .step-item:nth-child(2) {
+      animation-delay: 0.2s;
+    }
+
+    .step-item:nth-child(3) {
+      animation-delay: 0.3s;
+    }
+
+    .step-item:nth-child(4) {
+      animation-delay: 0.4s;
+    }
+
+    .step-item:nth-child(5) {
+      animation-delay: 0.5s;
+    }
+
+    .step-item:nth-child(6) {
+      animation-delay: 0.6s;
+    }
+
+    /* Chat Button - 3D floating */
+    .chat-btn {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: linear-gradient(145deg, #6c63ff, #4a42e0);
+      border: none;
+      border-radius: 50%;
+      width: 60px;
+      height: 60px;
+      box-shadow: 5px 5px 15px rgba(0, 0, 0, 0.3), -5px -5px 15px rgba(255, 255, 255, 0.2);
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .chat-btn:hover {
+      transform: translateY(-5px);
+      box-shadow: 8px 8px 20px rgba(0, 0, 0, 0.4), -8px -8px 20px rgba(255, 255, 255, 0.2);
+    }
+
+    .chat-btn svg {
+      width: 28px;
+      height: 28px;
+      color: white;
+    }
+
+    /* Chat Popup */
+    #chat-popup {
+      display: none;
+      position: fixed;
+      bottom: 90px;
+      right: 20px;
+      width: 320px;
+      background: #161225;
+      border-radius: 15px;
+      box-shadow: 5px 5px 20px rgba(0, 0, 0, 0.3);
+      overflow: hidden;
+      font-family: Arial, sans-serif;
+      transition: transform 0.3s ease, opacity 0.3s ease;
+      opacity: 0;
+      transform: translateY(20px);
+      z-index: 1000;
+    }
+
+    /* Show chat popup */
+    #chat-popup.show {
+      display: block;
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Chat Box */
+    #chat-box {
+      height: 250px;
+      overflow-y: auto;
+      padding: 10px;
+      border-bottom: 1px solid #161225;
+    }
+
+    /* Chat Input */
+    .chat-input {
+      display: flex;
+      padding: 10px;
+      gap: 5px;
+      background: #f0f0f0;
+    }
+
+    .chat-input input {
+      flex: 1;
+      padding: 8px;
+      border-radius: 10px;
+      border: 1px solid #161225;
+    }
+
+    .chat-input button {
+      padding: 8px 12px;
+      border: none;
+      border-radius: 10px;
+      background: #6c63ff;
+      color: white;
+      cursor: pointer;
+      box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.2);
+      transition: transform 0.2s;
+    }
+
+    .chat-input button:hover {
+      transform: translateY(-2px);
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <!-- Header -->
+    <div class="header">
+      <button class="back-btn" onclick="goBack()">
+
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Course Card -->
+    <div class="course-card">
+      <div class="course-card-content">
+        <div class="course-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+          </svg>
+        </div>
+        <div class="course-info">
+          <h1>Python</h1>
+          <p class="course-progress-text"><span id="completed-count">0</span> of 12 topics completed</p>
+        </div>
+      </div>
+      <div class="progress-bar">
+        <div class="progress-fill" id="progress-fill"></div>
+      </div>
+    </div>
+
+    <!-- Timeline -->
+    <div class="timeline" id="timeline">
+      <div class="step-item active" data-step="1">
+        <div class="timeline-marker">
+          <div class="timeline-dot">
+            <div class="timeline-dot-inner"></div>
+          </div>
+          <div class="timeline-line"></div>
+        </div>
+        <div class="step-card">
+          <div class="step-content">
+            <span class="step-badge">Step 1</span>
+            <h3 class="step-title">Python Installation</h3>
+            <p class="step-description">Set up Python development environment</p>
+            <div class="step-duration">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+              <span>30 min</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 2 -->
+      <div class="step-item" data-step="2">
+        <div class="timeline-marker">
+          <div class="timeline-dot">
+            <div class="timeline-dot-inner"></div>
+          </div>
+          <div class="timeline-line"></div>
+        </div>
+        <div class="step-card">
+          <div class="step-content">
+            <span class="step-badge">Step 2</span>
+            <h3 class="step-title">Basics</h3>
+            <p class="step-description">
+              Data Types & Variables,&nbsp;
+              Operators & Expressions,&nbsp;
+              Control Flow (if, loops).
+            </p>
+            <div class="step-duration">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+              <span>2 hours</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 3 -->
+      <div class="step-item" data-step="3">
+        <div class="timeline-marker">
+          <div class="timeline-dot">
+            <div class="timeline-dot-inner"></div>
+          </div>
+          <div class="timeline-line"></div>
+        </div>
+        <div class="step-card">
+          <div class="step-content">
+            <span class="step-badge">Step 3</span>
+            <h3 class="step-title">Functions & Modules</h3>
+            <p class="step-description">
+              Defining Functions,&nbsp;
+              Lambda Functions,&nbsp;
+              Importing & Creating Modules.
+            </p>
+            <div class="step-duration">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+              <span>2 hours</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 4 -->
+      <div class="step-item" data-step="4">
+        <div class="timeline-marker">
+          <div class="timeline-dot">
+            <div class="timeline-dot-inner"></div>
+          </div>
+          <div class="timeline-line"></div>
+        </div>
+        <div class="step-card">
+          <div class="step-content">
+            <span class="step-badge">Step 4</span>
+            <h3 class="step-title">File Handling</h3>
+            <p class="step-description">
+              Reading & Writing Files,&nbsp;
+              Working with CSV & JSON.
+            </p>
+            <div class="step-duration">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+              <span>1.5 hours</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 5 -->
+      <div class="step-item" data-step="5">
+        <div class="timeline-marker">
+          <div class="timeline-dot">
+            <div class="timeline-dot-inner"></div>
+          </div>
+          <div class="timeline-line"></div>
+        </div>
+        <div class="step-card">
+          <div class="step-content">
+            <span class="step-badge">Step 5</span>
+            <h3 class="step-title">Object-Oriented Programming</h3>
+            <p class="step-description">
+              Classes & Objects,&nbsp;
+              Inheritance & Polymorphism,&nbsp;
+              Encapsulation.
+            </p>
+            <div class="step-duration">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+              <span>2.5 hours</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 6 -->
+      <div class="step-item" data-step="6">
+        <div class="timeline-marker">
+          <div class="timeline-dot">
+            <div class="timeline-dot-inner"></div>
+          </div>
+          <div class="timeline-line"></div>
+        </div>
+        <div class="step-card">
+          <div class="step-content">
+            <span class="step-badge">Step 6</span>
+            <h3 class="step-title">Exception Handling</h3>
+            <p class="step-description">
+              Try-Except Blocks,&nbsp;
+              Custom Exceptions
+            </p>
+            <div class="step-duration">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+              <span>1 hour</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 7 -->
+      <div class="step-item" data-step="7">
+        <div class="timeline-marker">
+          <div class="timeline-dot">
+            <div class="timeline-dot-inner"></div>
+          </div>
+          <div class="timeline-line"></div>
+        </div>
+        <div class="step-card">
+          <div class="step-content">
+            <span class="step-badge">Step 7</span>
+            <h3 class="step-title">Advanced Python Concepts</h3>
+            <p class="step-description">
+              List & Dictionary Comprehensions,&nbsp;
+              Generators & Iterators,&nbsp;
+              Decorators.
+            </p>
+            <div class="step-duration">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+              <span>2 hours</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 8 -->
+      <div class="step-item" data-step="8">
+        <div class="timeline-marker">
+          <div class="timeline-dot">
+            <div class="timeline-dot-inner"></div>
+          </div>
+          <div class="timeline-line"></div>
+        </div>
+        <div class="step-card">
+          <div class="step-content">
+            <span class="step-badge">Step 8</span>
+            <h3 class="step-title">Essential Libraries</h3>
+            <p class="step-description">
+              NumPy,&nbsp;
+              Pandas,&nbsp;
+              Matplotlib & Seaborn.
+            </p>
+            <div class="step-duration">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+              <span>3 hours</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+
+      <!-- Step 9 -->
+      <div class="step-item" data-step="9">
+        <div class="timeline-marker">
+          <div class="timeline-dot">
+            <div class="timeline-dot-inner"></div>
+          </div>
+          <div class="timeline-line"></div>
+        </div>
+        <div class="step-card">
+          <div class="step-content">
+            <span class="step-badge">Step 9</span>
+            <h3 class="step-title">Web Development & APIs</h3>
+            <p class="step-description">
+              Web Scraping,&nbsp;
+              API Integration,&nbsp;
+              Flask & Django.
+            </p>
+            <div class="step-duration">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+              <span>3 hours</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 10 -->
+      <div class="step-item" data-step="10">
+        <div class="timeline-marker">
+          <div class="timeline-dot">
+            <div class="timeline-dot-inner"></div>
+          </div>
+          <div class="timeline-line"></div>
+        </div>
+        <div class="step-card">
+          <div class="step-content">
+            <span class="step-badge">Step 10</span>
+            <h3 class="step-title">Automation & Scripting</h3>
+            <p class="step-description">
+              Task Automation,&nbsp;
+              Selenium & PyAutoGUI.
+            </p>
+            <div class="step-duration">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+              <span>1.5 hours</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 11 -->
+      <div class="step-item" data-step="11">
+        <div class="timeline-marker">
+          <div class="timeline-dot">
+            <div class="timeline-dot-inner"></div>
+          </div>
+          <div class="timeline-line"></div>
+        </div>
+        <div class="step-card">
+          <div class="step-content">
+            <span class="step-badge">Step 11</span>
+            <h3 class="step-title">Data Science & Machine Learning</h3>
+            <p class="step-description">
+              Data Cleaning,&nbsp;
+              Scikit-Learn,&nbsp;
+              TensorFlow & PyTorch.
+            </p>
+            <div class="step-duration">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+              <span>4 hours</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 12 -->
+      <div class="step-item" data-step="12">
+        <div class="timeline-marker">
+          <div class="timeline-dot">
+            <div class="timeline-dot-inner"></div>
+          </div>
+        </div>
+        <div class="step-card">
+          <div class="step-content">
+            <span class="step-badge">Step 12</span>
+            <h3 class="step-title">Projects & Job Preparation</h3>
+            <p class="step-description">
+              Build Real-World Projects,&nbsp;
+              GitHub Portfolio,&nbsp;
+              Resume & Interview Prep.
+            </p>
+            <div class="step-duration">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+              <span>Ongoing</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+
+
+      <!-- Completion Message -->
+      <div class="completion-message" id="completion-message">
+        <div class="completion-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+          </svg>
+        </div>
+        <h2>Course Completed!</h2>
+        <p>Congratulations! You have completed the Python course.</p>
+      </div>
+    </div>
+
+
+    <!-- Chat Button -->
+    <button class="chat-btn" onclick="toggleChat()">
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+          d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
+      </svg>
+    </button>
+
+    <!-- Chat Popup -->
+    <div id="chat-popup">
+      <div id="chat-box"></div>
+      <div class="chat-input">
+        <input type="text" id="userInput" placeholder="Type a message..." />
+        <button onclick="sendMessage()">Send</button>
+      </div>
+    </div>
+
+
+    <script>
+      const stepItems = document.querySelectorAll('.step-item');
+      const progressFill = document.getElementById('progress-fill');
+      const completedCount = document.getElementById('completed-count');
+      const completionMessage = document.getElementById('completion-message');
+
+      let currentActiveStep = 1;
+      let completedSteps = 0;
+
+      function updateProgress() {
+        const percentage = (completedSteps / 12) * 100;
+        progressFill.style.width = percentage + '%';
+        completedCount.textContent = completedSteps;
+      }
+
+      function setActiveStep(stepNumber) {
+        stepItems.forEach(item => {
+          const itemStep = parseInt(item.dataset.step);
+
+          if (itemStep < stepNumber) {
+            item.classList.remove('active');
+            item.classList.add('completed');
+          } else if (itemStep === stepNumber) {
+            item.classList.add('active');
+            item.classList.remove('completed');
+          } else {
+            item.classList.remove('active');
+            item.classList.remove('completed');
+          }
+        });
+      }
+
+      stepItems.forEach(item => {
+        item.addEventListener('click', function () {
+          const clickedStep = parseInt(this.dataset.step);
+
+          // Only allow clicking the current active step
+          if (clickedStep !== currentActiveStep) return;
+
+          // Mark current step as completed
+          this.classList.remove('active');
+          this.classList.add('completed');
+          completedSteps = clickedStep;
+          updateProgress();
+
+          // Move to next step
+          if (clickedStep < 12) {
+            currentActiveStep = clickedStep + 1;
+            setActiveStep(currentActiveStep);
+          } else {
+            // Course completed
+            currentActiveStep = 12;
+            completionMessage.classList.add('show');
+          }
+        });
+      });
+
+      // Initialize
+      setActiveStep(1);
+      updateProgress();
+
+    </script>
+    <script>
+
+      function goBack() {
+        window.location.href = "dashboard.html";
+      }
+    </script>
+    <script>
+
+      function toggleChat() {
+        const chatPopup = document.getElementById("chat-popup");
+        chatPopup.classList.toggle("show");
+      }
+
+      function sendMessage() {
+        const input = document.getElementById("userInput");
+        const msg = input.value.trim();
+        if (!msg) return;
+
+        addMessage("You", msg);
+
+        setTimeout(() => addMessage("Bot", getBotReply(msg)), 500);
+
+        input.value = "";
+      }
+
+      function addMessage(sender, text) {
+        const chatBox = document.getElementById("chat-box");
+        chatBox.innerHTML += `<p><b>${sender}:</b> ${text}</p>`;
+        chatBox.scrollTop = chatBox.scrollHeight;
+      }
+
+      function getBotReply(msg) {
+        msg = msg.toLowerCase();
+        if (msg.includes("hello")) return "Hello  👋 How can I help?";
+        if (msg.includes("course")) return "We offer Python, Java, Web Development 😊";
+        if (msg.includes("bye")) return "Bye da 👋 Have a nice day!";
+        if (msg.includes("kaviya")) return "She designs solutions, not just a developer 😌";
+        return "Sorry da, I didn't understand 😅";
+      }
+    </script>
+
+</body>
+
+</html>

@@ -1,0 +1,137 @@
+<!DOCTYPE html><html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Learning Level UI</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif}body{
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:radial-gradient(circle at top, #8caed7);
+  color:#fff;
+}
+
+.container{
+  width:90%;
+  max-width:1100px;
+}
+
+/* Progress */
+.progress-wrapper{position:relative;margin-bottom:50px}
+.progress-line{height:6px;background:#2f2a3f;border-radius:10px;overflow:hidden}
+.progress-fill{width:65%;height:100%;background:linear-gradient(90deg,#b14cff,#ff4fd8)}
+.steps{position:absolute;top:-18px;width:100%;display:flex;justify-content:space-between}
+.step{
+  width:36px;height:36px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  background:#2f2a3f;color:#aaa;font-weight:600
+}
+.step.active{
+  background:linear-gradient(135deg,#ff4fd8,#b14cff);
+  color:#fff;box-shadow:0 0 15px rgba(255,79,216,.6)
+}
+
+h1{text-align:center;color:#f1b6ff;margin-bottom:10px}
+p{text-align:center;color:#c7b8dd;margin-bottom:40px;font-size:14px}
+
+/* Cards */
+.level-card{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:28px 30px;margin-bottom:25px;
+  background:linear-gradient(145deg,#3b2f55,#2a203f);
+  border-radius:22px;
+  border:1.5px solid rgba(255,255,255,0.12);
+  cursor:pointer;transition:.3s;
+  box-shadow:0 20px 40px rgba(0,0,0,.4)
+}
+
+.level-card:hover{
+  transform:translateY(-4px);
+  border-color:rgb(255,79,216);
+  box-shadow:0 0 30px rgba(255,79,216,.4)
+}
+
+.level-card.active{
+  background:
+    linear-gradient(#3b2f55,#3b2f55) padding-box,
+    linear-gradient(135deg,#ff4fd8,#b14cff) border-box;
+  border:2px solid transparent;
+}
+
+.left{display:flex;align-items:center;gap:18px}
+.icon{font-size:34px}
+
+.title{font-size:20px;font-weight:600}
+.subtitle{font-size:14px;color:#c7b8dd;margin-top:4px}
+
+.arrow{font-size:28px;color:#aaa}
+
+@media(max-width:600px){
+  .title{font-size:18px}
+  .icon{font-size:28px}
+}
+
+  </style>
+</head>
+<body>
+  <div class="container"><div class="progress-wrapper">
+  <div class="steps">
+    <div class="step">1</div>
+    <div class="step active">2</div>
+    <div class="step">3</div>
+  </div>
+  <div class="progress-line">
+    <div class="progress-fill"></div>
+  </div>
+</div>
+
+<h1 style="color: rgb(59,47,85);"> What's your current level?</h1> 
+<p style="color: rgb(59,47,85);"> This helps us personalize your journey</p>
+
+<div class="level-card">
+  <div class="left">
+    <div class="icon">🌱</div>
+    <div>
+      <div class="title">Beginner</div>
+      <div class="subtitle">Just starting out</div>
+    </div>
+  </div>
+  <div class="arrow">›</div>
+</div>
+
+<div class="level-card">
+  <div class="left">
+    <div class="icon">🚀</div>
+    <div>
+      <div class="title">Intermediate</div>
+      <div class="subtitle">Some experience</div>
+    </div>
+  </div>
+  <div class="arrow">›</div>
+</div>
+
+<div class="level-card">
+  <div class="left">
+    <div class="icon">⚡</div>
+    <div>
+      <div class="title">Advanced</div>
+      <div class="subtitle">Experienced learner</div>
+    </div>
+  </div>
+  <div class="arrow">›</div>
+</div>
+
+ <script>
+  document.querySelectorAll(".level-card").forEach(card => {
+    card.addEventListener("click", () => {
+      window.location.href = "dash3.html";
+    });
+  });
+</script>
+
+
+  </body>
+</html>
